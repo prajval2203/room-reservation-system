@@ -14,7 +14,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -36,7 +35,6 @@ public class PricingUpdateService {
 
 
     @Scheduled(cron = "0 0 * * * *")
-//    @Scheduled(cron = "*/5 * * * * *")
     public void updatePrices(){
         int page = 0;
         int batchSize = 100;
@@ -66,7 +64,6 @@ public class PricingUpdateService {
     }
 
     private void updateHotelMinPrice(Hotel hotel, List<Inventory> inventoryList, LocalDate startDate, LocalDate endDate) {
-        // Compute minimum price per day for the hotel
 
         Map<LocalDate, BigDecimal> dailyMinPrices = inventoryList.stream()
                 .collect(Collectors.groupingBy(
@@ -76,7 +73,6 @@ public class PricingUpdateService {
                 .entrySet().stream()
                 .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().orElse(BigDecimal.ZERO)));
 
-        // Prepare hotel price in Bulk
         List<HotelMinPrice> hotelPrices = new ArrayList<>();
         dailyMinPrices.forEach((date, price) -> {
             HotelMinPrice hotelPrice = hotelMinPriceRepository.findByHotelAndDate(hotel, date)
@@ -85,7 +81,6 @@ public class PricingUpdateService {
             hotelPrices.add(hotelPrice);
         });
 
-        // Save all prices
         hotelMinPriceRepository.saveAll(hotelPrices);
 
     }

@@ -112,8 +112,10 @@ public class InventoryServiceImpl implements InventoryService {
         inventoryRepository.getInventoryAndLockBeforeUpdate(roomId, updateInventoryRequestDto.getStartDate(),
                 updateInventoryRequestDto.getEndDate());
 
-        inventoryRepository.updateInventory(roomId, updateInventoryRequestDto.getStartDate(),
-                updateInventoryRequestDto.getEndDate(), updateInventoryRequestDto.getClosed(),
+        inventoryRepository.updateInventory(roomId,
+                updateInventoryRequestDto.getStartDate(),
+                updateInventoryRequestDto.getEndDate(),
+                updateInventoryRequestDto.getClosed(),
                 updateInventoryRequestDto.getSurgeFactor());
     }
 }

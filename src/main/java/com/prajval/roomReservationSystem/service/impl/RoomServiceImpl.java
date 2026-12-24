@@ -14,6 +14,8 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -75,6 +77,7 @@ public class RoomServiceImpl implements RoomService {
     }
 
     @Override
+    @Cacheable(value = "rooms", key = "#roomId")
     public RoomDto getRoomById(Long roomId) {
         log.info("Getting Room with ID: {}", roomId);
         Room room = roomRepository
@@ -85,6 +88,8 @@ public class RoomServiceImpl implements RoomService {
     }
 
     @Override
+    @Transactional
+    @CacheEvict(value = "rooms", key = "#roomId")
     public void deleteRoomById(Long roomId) {
         log.info("Deleting Room with ID: {}", roomId);
         Room room = roomRepository
@@ -103,6 +108,7 @@ public class RoomServiceImpl implements RoomService {
 
     @Override
     @Transactional
+    @CacheEvict(value = "rooms", key = "#roomId")
     public RoomDto updateRoomById(Long hotelId, Long roomId, RoomDto roomDto) {
 
         log.info("Updating Room with ID: {}", roomId);

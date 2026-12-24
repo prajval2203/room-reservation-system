@@ -13,18 +13,30 @@ import java.time.LocalDate;
 import java.util.Optional;
 
 @Repository
-public interface HotelMinPriceRepository extends JpaRepository<HotelMinPrice, Long> {
+public interface HotelMinPriceRepository
+        extends JpaRepository<HotelMinPrice, Long> {
 
-    @Query("""
-            SELECT new com.prajval.roomReservationSystem.dto.HotelPriceDto(i.hotel, AVG(i.price))
+    @Query(
+            value = """
+            SELECT new com.prajval.roomReservationSystem.dto.HotelPriceDto(
+                i.hotel, AVG(i.price)
+            )
             FROM HotelMinPrice i
             WHERE i.hotel.city = :city
                 AND i.date BETWEEN :startDate AND :endDate
                 AND i.hotel.active = true
             GROUP BY i.hotel
-            """)
+            """,
+            countQuery = """
+            SELECT COUNT(DISTINCT i.hotel.id)
+            FROM HotelMinPrice i
+            WHERE i.hotel.city = :city
+                AND i.date BETWEEN :startDate AND :endDate
+                AND i.hotel.active = true
+            """
+    )
     Page<HotelPriceDto> findHotelWithAvailableInventory(
-            @Param("city" ) String city,
+            @Param("city") String city,
             @Param("startDate") LocalDate startDate,
             @Param("endDate") LocalDate endDate,
             @Param("roomsCount") Integer roomsCount,
@@ -32,5 +44,7 @@ public interface HotelMinPriceRepository extends JpaRepository<HotelMinPrice, Lo
             Pageable pageable
     );
 
-    Optional<HotelMinPrice> findByHotelAndDate(Hotel hotel, LocalDate date);
+    Optional<HotelMinPrice> findByHotelAndDate(
+            Hotel hotel, LocalDate date
+    );
 }

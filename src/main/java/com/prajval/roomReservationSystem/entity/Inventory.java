@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 
         uniqueConstraints = @UniqueConstraint(
                 name = "unique_hotel_room_date",
-                columnNames = "hotel_id, room_id, date")
+                columnNames ={ "hotel_id", "room_id", "date"})
 )
 @NoArgsConstructor
 @AllArgsConstructor
