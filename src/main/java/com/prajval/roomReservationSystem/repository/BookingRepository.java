@@ -18,4 +18,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     List<Booking> findByHotelAndCreatedAtBetween(Hotel hotel, LocalDateTime startDate, LocalDateTime endDate);
 
     List<Booking> findByUser(User user);
+
+    boolean existsByRoomId(Long roomId);
 }

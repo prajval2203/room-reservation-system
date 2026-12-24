@@ -16,6 +16,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -124,6 +125,7 @@ public class HotelServiceImpl implements HotelService {
     }
 
     @Override
+    @Cacheable(value = "hotelInfo", key = "#hotelId")
     public HotelInfoDto getHotelInfoById(Long hotelId) {
 
         Hotel hotel = hotelRepository
@@ -143,7 +145,7 @@ public class HotelServiceImpl implements HotelService {
 
         User user = getCurrentUser();
         log.info("Getting all hotels for the admin user with role: {}", user.getRoles());
-        List<Hotel> hotels = hotelRepository.findByOwner(user);
+        List<Hotel> hotels = hotelRepository.findAll();
 
         return hotels
                 .stream()

@@ -1,5 +1,6 @@
 package com.prajval.roomReservationSystem.advice;
 
+import com.prajval.roomReservationSystem.exceptions.ConflictException;
 import com.prajval.roomReservationSystem.exceptions.ResourceNotFoundException;
 import io.jsonwebtoken.JwtException;
 import org.springframework.http.HttpStatus;
@@ -64,6 +65,17 @@ public class GlobalExceptionHandler {
         return buildErrorResponseEntity(apiError);
     }
 
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<ApiResponse<?>> handleConflictException(
+            ConflictException ex) {
+
+        ApiError apiError = ApiError.builder()
+                .status(HttpStatus.CONFLICT)
+                .message(ex.getMessage())
+                .build();
+
+        return buildErrorResponseEntity(apiError);
+    }
 
     private ResponseEntity<ApiResponse<?>> buildErrorResponseEntity(ApiError apiError){
 

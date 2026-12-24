@@ -23,6 +23,15 @@ public interface InventoryRepository extends JpaRepository<Inventory, Long> {
     void deleteByRoom(Room room);
 
 
+    @Modifying
+    @Query("""
+        DELETE FROM Inventory i
+        WHERE i.room.id = :roomId
+        """)
+    void deleteAllByRoomId(@Param("roomId") Long roomId);
+
+
+
     @Query("""
             SELECT DISTINCT i.hotel
             FROM Inventory i
